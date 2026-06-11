@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenny ❤️ Nando</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#090909;
+    color:white;
+    overflow-x:hidden;
+    text-align:center;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+h1{
+    font-size:3rem;
+    color:#ff2d6f;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+.photo{
+    width:320px;
+    max-width:90%;
+    border-radius:20px;
+    border:4px solid #ff2d6f;
+    box-shadow:0 0 30px rgba(255,45,111,.6);
+}
+
+.counter{
+    margin-top:25px;
+    font-size:1.3rem;
+    font-weight:bold;
+}
+
+.message{
+    max-width:800px;
+    margin:50px auto;
+    padding:25px;
+    background:rgba(255,255,255,.05);
+    border-radius:20px;
+    line-height:1.8;
+    font-size:1.2rem;
+}
+
+.btn{
+    margin-top:25px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff2d6f;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+.heart{
+    position:fixed;
+    color:#ff2d6f;
+    animation:fall linear infinite;
+    top:-20px;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+<h1>Lenny ❤️ Nando</h1>
+
+<p class="subtitle">Feliz Dia dos Namorados ❤️</p>
+
+<img src="https://lh3.googleusercontent.com/d/2VPVaSDEP23h5oEY6=w400" class="photo" alt="Lenny e Nando">
+
+<div class="counter" id="contador"></div>
+
+<button class="btn" onclick="mostrarMensagem()">
+Abrir minha carta ❤️
+</button>
+
+<div id="carta" class="message hidden">
+
+<p>
+Só consigo sorrir ao lembrar que tenho você.
+</p>
+
+<br>
+
+<p>
+Obrigada por colorir meus dias, por me fazer rir à toa e por ser meu lugar mais seguro.
+</p>
+
+<br>
+
+<p>
+Te amo de um jeitinho simples, mas enorme.
+</p>
+
+<br>
+
+<p>
+Feliz Dia dos Namorados meu amor ❤️
+</p>
+
+</div>
+
+</section>
+
+<audio autoplay loop controls style="margin-bottom:40px;">
+<source src="https://drive.google.com/uc?export=download&id=1UCzUqEkt31sxXeKe0a4B4twfNanIhAEb" type="audio/mpeg">
+</audio>
+
+<script>
+
+function mostrarMensagem(){
+    document.getElementById("carta").classList.remove("hidden");
+}
+
+const inicio = new Date("2026-05-24T00:00:00");
+
+function atualizarContador(){
+
+    const agora = new Date();
+
+    const diferenca = agora - inicio;
+
+    const dias = Math.floor(diferenca / (1000*60*60*24));
+
+    const horas = Math.floor(
+        (diferenca % (1000*60*60*24))
+        /(1000*60*60)
+    );
+
+    const minutos = Math.floor(
+        (diferenca % (1000*60*60))
+        /(1000*60)
+    );
+
+    document.getElementById("contador").innerHTML =
+    `❤️ Juntos há ${dias} dias, ${horas} horas e ${minutos} minutos`;
+}
+
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+for(let i=0;i<30;i++){
+
+    let heart=document.createElement("div");
+
+    heart.innerHTML="❤️";
+
+    heart.classList.add("heart");
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(15+Math.random()*30)+"px";
+
+    heart.style.animationDuration=(5+Math.random()*8)+"s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
